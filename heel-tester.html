@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heel Tester Cam-Follower Mechanism | Alejandra Larraga-Rodriguez</title>
+<meta name="description" content="A motor-driven cam and follower that presses a rubber heel with the same force pattern as a human step, so heels can be tested for durability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+<div class="wrap">
+<a class="brand" href="index.html">Alejandra Larraga-Rodriguez <span>· Mechanical Engineer</span></a>
+<ul>
+<li><a class="link" href="index.html">About</a></li>
+<li><a class="link" href="heel-tester.html" aria-current="page">Heel Tester</a></li>
+<li><a class="link" href="fea-study.html">FEA Study</a></li>
+<li><a class="link" href="electric-vehicle.html">Electric Vehicle</a></li>
+<li><a class="link" href="truss-bridge.html">Truss Bridge</a></li>
+<li><a class="link" href="spiral-separator.html">Spiral Separator</a></li>
+</ul>
+</div>
+</nav>
+<header class="phead">
+<div class="wrap">
+<p class="eyebrow">Course project · Fall 2026</p>
+<h1>Heel Tester Cam-Follower Mechanism</h1>
+<p class="lede">A motor-driven cam and follower that presses a rubber heel with the same force pattern as a human step, so heels can be tested for durability.</p>
+<dl class="glance"><div><dt>Role</dt><dd>Co-designer</dd></div><div><dt>Team</dt><dd>3 students</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Tools</dt><dd>MATLAB, SolidWorks, hand analysis</dd></div></dl>
+<ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#role">My role</a></li><li><a href="#concepts">Approach</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#testing">Validation</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li></ul>
+</div>
+</header>
+<main>
+<div class="wrap"><div class="stats"><div class="stat"><div class="num">110 lbf</div><div class="cap">peak walking force reproduced at 120 RPM</div></div><div class="stat"><div class="num">29.6°</div><div class="cap">max pressure angle, inside the 30° limit</div></div><div class="stat"><div class="num">2.61</div><div class="cap">minimum safety factor vs. 2.5 required</div></div><div class="stat"><div class="num">2.86 in</div><div class="cap">cam size, down from 17.8 in</div></div></div></div>
+<section class="block" id="problem">
+<div class="wrap">
+<p class="label">Problem</p>
+<h2>Problem statement and why it matters</h2>
+<div class="split"><div class="text"><p>Rubber shoe heels have to survive thousands of repeated steps. The goal was a machine that loads a rubber heel the way a person does: a force that rises to a 110 lbf peak, dips, rises again and releases, all within a 0.5 second cycle.</p><p>Getting that curve right matters because a heel tested with the wrong force pattern gives misleading durability results. A cam is a good fit for this job, since its shape can be designed to produce almost any repeating motion.</p></div><div class="media"><figure><a href="images/heel_cad.jpg" target="_blank" rel="noopener"><img src="images/heel_cad.jpg" alt="Full-scale SolidWorks model of the heel testing machine" class="contain" loading="lazy"></a><figcaption>Full-scale SolidWorks model of the heel testing machine</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="requirements">
+<div class="wrap">
+<p class="label">Requirements</p>
+<h2>Requirements and constraints</h2>
+<div class="split flip"><div class="text"><p>The design had to meet a fixed set of specifications, and the pressure angle and safety factor limits were the ones that drove most decisions.</p><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Target</th></tr></thead><tbody><tr><td>Camshaft speed</td><td>120 RPM (one cycle every 0.5 s)</td></tr><tr><td>Peak heel force</td><td>110 lbf, following the walking-force profile</td></tr><tr><td>Follower lift</td><td>about 0.381 in (9.69 mm)</td></tr><tr><td>Pressure angle</td><td>between −30° and +30° over a full revolution</td></tr><tr><td>Follower</td><td>translating roller, 0.60 in diameter</td></tr><tr><td>Motion law</td><td>continuous SVAJ, no roller undercutting</td></tr><tr><td>Safety factor</td><td>at least 2.5 on every key part under worst-case static load</td></tr><tr><td>Materials</td><td>standard, off-the-shelf engineering materials</td></tr></tbody></table></div></div><div class="media"><figure><a href="images/heel_cam.jpg" target="_blank" rel="noopener"><img src="images/heel_cam.jpg" alt="Final cam profile with base circle, pitch curve and roller" class="contain" loading="lazy"></a><figcaption>Final cam profile with base circle, pitch curve and roller</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="role">
+<div class="wrap">
+<p class="label">My role</p>
+<h2>Individual vs. team contributions</h2>
+<div class="split"><div class="text"><p>This was a three-person project. I was responsible for the MATLAB work: turning the target force curve into follower motion, generating the cam profile, and plotting the SVAJ, pressure-angle and radius-of-curvature checks that the rest of the design depended on.</p><p>As a team we sized the pump piston, ran the static failure analysis, built the full-scale CAD model and assembled the physical prototype. <span class="todo">Confirm or edit: which of the failure analysis, CAD and prototype work you did yourself.</span></p></div><div class="media"><figure><a href="images/heel_proto.jpg" target="_blank" rel="noopener"><img src="images/heel_proto.jpg" alt="Physical prototype of the cam-follower mechanism" class="contain" loading="lazy"></a><figcaption>Physical prototype of the cam-follower mechanism</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="concepts">
+<div class="wrap">
+<p class="label">Approach</p>
+<h2>Concepts, calculations, tools and alternatives</h2>
+<div class="split flip"><div class="text"><p>The heel is loaded through a small hydraulic pump, so force and cam displacement are linked by an effective spring rate: F = k × s. Dividing the force curve by k gives the displacement the cam must produce.</p><div class="formula">F = 30 × A₁ × A₂ × s = k × s &nbsp;→&nbsp; k = 288 lb/in, stroke = 0.38 in</div><p>For the profile we used a 4-5-6-7 polynomial motion law because it keeps displacement, velocity, acceleration and jerk continuous, which avoids shock loads at segment boundaries. I generated the profile in MATLAB with 4,567 segments and checked pressure angle and radius of curvature around the full revolution.</p><p>One alternative we weighed was keeping the original hydraulic linkage in the full-scale design. We chose to load the heel directly with the follower instead, which removed parts while keeping the same cam profile.</p></div><div class="media"><figure><a href="images/heel_svaj.jpg" target="_blank" rel="noopener"><img src="images/heel_svaj.jpg" alt="SVAJ diagrams generated in MATLAB at 120 RPM" class="contain" loading="lazy"></a><figcaption>SVAJ diagrams generated in MATLAB at 120 RPM</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="iterations">
+<div class="wrap">
+<p class="label">Iterations</p>
+<h2>Iterations and challenges</h2>
+<div class="split"><div class="text"><p>The first piston size produced a cam 17.8 in across, far too large for the frame. Because a larger pump piston shortens the stroke needed for the same force, we iterated on piston diameter until the cam fit.</p><div class="table-wrap"><table><thead><tr><th>Pump piston d₁ (in)</th><th>Stroke (in)</th><th>Cam size (in)</th><th>Result</th></tr></thead><tbody><tr><td>1.5</td><td>2.08</td><td>17.8</td><td class="hl">Too big</td></tr><tr><td>2.12</td><td>1.04</td><td>8.5</td><td class="hl">Too big</td></tr><tr><td>2.5</td><td>0.75</td><td>5.9</td><td class="hl">Too big</td></tr><tr><td>3.5</td><td>0.38</td><td>2.86</td><td class="hl">Fits</td></tr></tbody></table></div><p>Shrinking the cam made the pressure angle harder to control, so each size had to be rechecked. The final design peaks at 29.6°, just inside the 30° limit. We also widened the cam and roller to 1.5 in to raise their strength.</p></div><div class="media"><figure><a href="images/heel_pressure.jpg" target="_blank" rel="noopener"><img src="images/heel_pressure.jpg" alt="Pressure angle (top) and radius of curvature (bottom) with their limits" class="contain" loading="lazy"></a><figcaption>Pressure angle (top) and radius of curvature (bottom) with their limits</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="testing">
+<div class="wrap">
+<p class="label">Validation</p>
+<h2>Prototyping, testing and validation</h2>
+<div class="split flip"><div class="text"><p>Because the forces on each part peak at different cam angles, every part was checked at its own worst-case position rather than at a single angle. The contact force peaks at 1,098 lb at 55°, while camshaft torque peaks at 604 lb·in at 33°.</p><p>We checked twelve failure modes, including von Mises stress in the camshaft, Johnson buckling of the follower rod, key bearing and shear, and bushing pressure. Plotting the cam-generated heel force against the target points confirmed the profile reproduces the walking curve.</p></div><div class="media"><figure><a href="images/heel_force.jpg" target="_blank" rel="noopener"><img src="images/heel_force.jpg" alt="Cam-generated heel force compared with the target walking-force points" class="contain" loading="lazy"></a><figcaption>Cam-generated heel force compared with the target walking-force points</figcaption></figure><figure><a href="images/heel_torque.jpg" target="_blank" rel="noopener"><img src="images/heel_torque.jpg" alt="Contact force and camshaft torque over one revolution" class="contain" loading="lazy"></a><figcaption>Contact force and camshaft torque over one revolution</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="results">
+<div class="wrap">
+<p class="label">Results</p>
+<h2>Results and impact</h2>
+<div class="split"><div class="text"><p>Every load-bearing part cleared the required 2.5 safety factor, with the camshaft the most critical at 2.61. The 604 lb·in peak torque set the drive requirement at a motor of at least 1.15 hp at 120 RPM.</p><p>We delivered a full-scale SolidWorks model with an exploded assembly and bill of materials (4140 steel cam, 1045 steel shaft, bronze bushings, 6061 aluminum frame) and a working physical prototype.</p></div><div class="media"><figure><a href="images/heel_bom.jpg" target="_blank" rel="noopener"><img src="images/heel_bom.jpg" alt="Exploded assembly view with bill of materials" loading="lazy"></a><figcaption>Exploded assembly view with bill of materials</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="reflection">
+<div class="wrap">
+<p class="label">Reflection</p>
+<h2>What I learned and what I'd do differently</h2>
+<div class="split solo"><div class="text"><p>This project showed me how much one requirement can drive a design. The cam size, pressure angle and piston diameter were all tied together, and changing one meant rechecking the others. Writing the analysis in MATLAB made that iteration fast, because I could change an input and replot everything in seconds.</p><p>If I did it again, I would add a fatigue analysis, since a heel tester runs millions of cycles and a static 2.5 safety factor does not guarantee a long life. I would also instrument the prototype with a load cell to measure the real heel force instead of relying only on the calculated curve.</p></div></div>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="wrap">
+<p class="label">Gallery</p>
+<h2>Data, sketches, models and images</h2>
+<div class="gallery"><figure><a href="images/heel_cad.jpg" target="_blank" rel="noopener"><img src="images/heel_cad.jpg" alt="Full-scale CAD model" loading="lazy"></a><figcaption>Full-scale CAD model</figcaption></figure><figure><a href="images/heel_svaj.jpg" target="_blank" rel="noopener"><img src="images/heel_svaj.jpg" alt="SVAJ diagrams (MATLAB)" loading="lazy"></a><figcaption>SVAJ diagrams (MATLAB)</figcaption></figure><figure><a href="images/heel_cam.jpg" target="_blank" rel="noopener"><img src="images/heel_cam.jpg" alt="Cam profile" loading="lazy"></a><figcaption>Cam profile</figcaption></figure><figure><a href="images/heel_pressure.jpg" target="_blank" rel="noopener"><img src="images/heel_pressure.jpg" alt="Pressure angle and curvature" loading="lazy"></a><figcaption>Pressure angle and curvature</figcaption></figure><figure><a href="images/heel_torque.jpg" target="_blank" rel="noopener"><img src="images/heel_torque.jpg" alt="Contact force and torque" loading="lazy"></a><figcaption>Contact force and torque</figcaption></figure><figure><a href="images/heel_force.jpg" target="_blank" rel="noopener"><img src="images/heel_force.jpg" alt="Heel force vs. target" loading="lazy"></a><figcaption>Heel force vs. target</figcaption></figure><figure><a href="images/heel_bom.jpg" target="_blank" rel="noopener"><img src="images/heel_bom.jpg" alt="Exploded assembly with BOM" loading="lazy"></a><figcaption>Exploded assembly with BOM</figcaption></figure><figure><a href="images/heel_proto.jpg" target="_blank" rel="noopener"><img src="images/heel_proto.jpg" alt="Physical prototype" loading="lazy"></a><figcaption>Physical prototype</figcaption></figure></div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap"><div class="pager"><a href="index.html"><small>Back to</small><strong>About me</strong></a><a class="next" href="fea-study.html"><small>Next project</small><strong>FEA Study</strong></a></div></div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<span>Alejandra Larraga-Rodriguez · Mechanical Engineering, Vanderbilt University</span>
+<span><a href="mailto:alejandralarraga216@gmail.com">alejandralarraga216@gmail.com</a> · <a href="https://www.linkedin.com/in/alejandra-larraga-8b306b302">LinkedIn</a> · <a href="Alejandra_Larraga-Rodriguez_Resume.pdf">Resume (PDF)</a></span>
+</div>
+</footer>
+</body>
+</html>

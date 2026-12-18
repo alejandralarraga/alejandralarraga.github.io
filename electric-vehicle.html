@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrically Powered Vehicle | Alejandra Larraga-Rodriguez</title>
+<meta name="description" content="A compact vehicle with a laser-cut plywood shell and a kit gear train, designed to drive 10 ft on its own power as fast as possible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+<div class="wrap">
+<a class="brand" href="index.html">Alejandra Larraga-Rodriguez <span>· Mechanical Engineer</span></a>
+<ul>
+<li><a class="link" href="index.html">About</a></li>
+<li><a class="link" href="heel-tester.html">Heel Tester</a></li>
+<li><a class="link" href="fea-study.html">FEA Study</a></li>
+<li><a class="link" href="electric-vehicle.html" aria-current="page">Electric Vehicle</a></li>
+<li><a class="link" href="truss-bridge.html">Truss Bridge</a></li>
+<li><a class="link" href="spiral-separator.html">Spiral Separator</a></li>
+</ul>
+</div>
+</nav>
+<header class="phead">
+<div class="wrap">
+<p class="eyebrow">ME 2160 Intro to ME Design · Fall 2025</p>
+<h1>Electrically Powered Vehicle</h1>
+<p class="lede">A compact vehicle with a laser-cut plywood shell and a kit gear train, designed to drive 10 ft on its own power as fast as possible.</p>
+<dl class="glance"><div><dt>Role</dt><dd>Co-designer</dd></div><div><dt>Team</dt><dd>2 students</dd></div><div><dt>Timeline</dt><dd>Fall 2025</dd></div><div><dt>Tools</dt><dd>SolidWorks, laser cutter, 3D printer</dd></div></dl>
+<ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#role">My role</a></li><li><a href="#concepts">Approach</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#testing">Validation</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li></ul>
+</div>
+</header>
+<main>
+<div class="wrap"><div class="stats"><div class="stat"><div class="num">3.5:1</div><div class="cap">gear ratio (8T pinion, 28T driven)</div></div><div class="stat"><div class="num">4.12 s</div><div class="cap">to cover the 10 ft course</div></div><div class="stat"><div class="num">169.85 g</div><div class="cap">total mass from CAD mass properties</div></div><div class="stat"><div class="num">8</div><div class="cap">part drawings + exploded assembly with BOM</div></div></div></div>
+<section class="block" id="problem">
+<div class="wrap">
+<p class="label">Problem</p>
+<h2>Problem statement and why it matters</h2>
+<div class="split"><div class="text"><p>Small electric systems have to turn electrical input into controlled motion, and that depends on how well the structure, transmission and motor work together. Our task was to design, build and test a vehicle that travels 10 ft under its own power as fast as possible.</p><p>The distance is modest, but doing it consistently with a kit motor and a plywood body takes careful attention to drivetrain efficiency, rigidity and alignment.</p></div><div class="media"><figure><a href="images/ev_render.jpg" target="_blank" rel="noopener"><img src="images/ev_render.jpg" alt="Photorealistic SolidWorks rendering of the final vehicle" class="contain" loading="lazy"></a><figcaption>Photorealistic SolidWorks rendering of the final vehicle</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="requirements">
+<div class="wrap">
+<p class="label">Requirements</p>
+<h2>Requirements and constraints</h2>
+<div class="split flip"><div class="text"><p>The constraints were meant to reflect real engineering limits on materials, parts and size.</p><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Constraint</th></tr></thead><tbody><tr><td>Distance</td><td>at least 10 ft on a flat surface, no outside help</td></tr><tr><td>Transmission</td><td>kit motors, gears, belts or pulleys only; ratio at least 3:1</td></tr><tr><td>Shell</td><td>laser-cut 1/8 in plywood enclosing the drivetrain</td></tr><tr><td>Size</td><td>fits inside an 8 × 8 × 8 in volume</td></tr><tr><td>Motor</td><td>continuous power without overheating</td></tr><tr><td>Safety</td><td>no exposed wiring or sharp edges</td></tr></tbody></table></div></div><div class="media"><figure><a href="images/ev_gears.jpg" target="_blank" rel="noopener"><img src="images/ev_gears.jpg" alt="Isolated gear train: 8-tooth pinion driving a 28-tooth axle gear" class="contain" loading="lazy"></a><figcaption>Isolated gear train: 8-tooth pinion driving a 28-tooth axle gear</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="role">
+<div class="wrap">
+<p class="label">My role</p>
+<h2>Individual vs. team contributions</h2>
+<div class="split"><div class="text"><p>I worked with one teammate. I modeled the drivetrain components in SolidWorks, made the 2D manufacturing drawings for the plywood chassis parts we laser-cut, and helped produce the exploded assembly drawing and bill of materials.</p><p>I also did the drivetrain calculations (gear ratio, torque and speed). We worked through all three design iterations and the final testing together.</p></div><div class="media"><figure><a href="images/ev_sidewall.jpg" target="_blank" rel="noopener"><img src="images/ev_sidewall.jpg" alt="My side-wall manufacturing drawing, with finger joints and Ø2 mm axle bores" class="contain" loading="lazy"></a><figcaption>My side-wall manufacturing drawing, with finger joints and Ø2 mm axle bores</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="concepts">
+<div class="wrap">
+<p class="label">Approach</p>
+<h2>Concepts, calculations, tools and alternatives</h2>
+<div class="split flip"><div class="text"><p>Gear ratio is a trade-off between torque and speed: a higher ratio gives more torque to get moving but a lower top speed. With a light plywood body, we did not need much torque, so we chose 3.5:1, just above the 3:1 minimum. An 8-tooth pinion on the 25,000 RPM motor drives a 28-tooth gear on the axle.</p><p>We stacked the gears vertically to keep the drivetrain compact and the mesh consistent inside the 8 in cube. Background research on ultra-light vehicles supported using a low-mass shell, since less mass means less torque needed to start moving.</p><p>CAD mass properties let us confirm the total mass (169.85 g) before building, and the 9V battery sits in a 3D-printed compartment near the center to keep the center of mass low and balanced.</p></div><div class="media"><figure><a href="images/ev_exploded.jpg" target="_blank" rel="noopener"><img src="images/ev_exploded.jpg" alt="Exploded assembly drawing with bill of materials" loading="lazy"></a><figcaption>Exploded assembly drawing with bill of materials</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="iterations">
+<div class="wrap">
+<p class="label">Iterations</p>
+<h2>Iterations and challenges</h2>
+<div class="split"><div class="text"><p><strong>Iteration 1.</strong> We mounted the transmission on the rear wheels, and the car drove backward because the gear arrangement reversed the axle rotation. Moving the drive to the front wheels fixed it. This version also relied too much on super glue and tape.</p><p><strong>Iteration 2.</strong> The kit motor mount was not stable when placed vertically. The motor shifted at startup, the gears lost mesh, and the car would not roll. Plastic mounts held the axles but left gaps and an exposed underside.</p><p><strong>Iteration 3 and final.</strong> We raised the side walls so the axles run through the plywood itself, enclosed the base, rebuilt every major edge with finger joints, and designed a custom motor mount that holds the motor fixed. A cutout in the rear panel gives access to the power switch.</p></div><div class="media"><div class="pair"><figure><a href="images/ev_iter2_side.jpg" target="_blank" rel="noopener"><img src="images/ev_iter2_side.jpg" alt="Iteration 2, side view" loading="lazy"></a><figcaption>Iteration 2, side view</figcaption></figure><figure><a href="images/ev_iter2_bottom.jpg" target="_blank" rel="noopener"><img src="images/ev_iter2_bottom.jpg" alt="Iteration 2, exposed underside" loading="lazy"></a><figcaption>Iteration 2, exposed underside</figcaption></figure></div><figure><a href="images/ev_iter3.jpg" target="_blank" rel="noopener"><img src="images/ev_iter3.jpg" alt="CAD of the final shell iteration with integrated axle holes" class="contain" loading="lazy"></a><figcaption>CAD of the final shell iteration with integrated axle holes</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="testing">
+<div class="wrap">
+<p class="label">Validation</p>
+<h2>Prototyping, testing and validation</h2>
+<div class="split flip"><div class="text"><p>Each iteration was built and driven on the course, and each test pointed to the next fix: reversed rotation, an unstable motor, then loose axles. The final shell was cut from my drawings on the laser cutter and assembled with finger joints, so it went together without glue.</p><p>On the timed run, the car completed the 10 ft course in 4.12 s. Afterward we inspected the drivetrain and found the plastic gear teeth had worn from repeated practice runs, which reduced mesh quality and efficiency.</p></div><div class="media"><figure><a href="images/ev_section.jpg" target="_blank" rel="noopener"><img src="images/ev_section.jpg" alt="Final CAD assembly with a transparent wall showing the drivetrain and battery bay" class="contain" loading="lazy"></a><figcaption>Final CAD assembly with a transparent wall showing the drivetrain and battery bay</figcaption></figure><figure><a href="images/ev_photo.jpg" target="_blank" rel="noopener"><img src="images/ev_photo.jpg" alt="Built vehicle used in the final evaluation" loading="lazy"></a><figcaption>Built vehicle used in the final evaluation</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="results">
+<div class="wrap">
+<p class="label">Results</p>
+<h2>Results and impact</h2>
+<div class="split"><div class="text"><p>The vehicle met every requirement and completed the course in 4.12 s (about 2.4 ft/s). It was not the fastest time in the class; worn plastic gear teeth were the main factor in our speed.</p><p>The final design was a clean, fully enclosed vehicle that held its alignment and was easy to assemble. The full drawing package includes eight part drawings plus assembly and exploded drawings with a BOM.</p></div><div class="media"><figure><a href="images/ev_assembly_bom.jpg" target="_blank" rel="noopener"><img src="images/ev_assembly_bom.jpg" alt="Assembly drawing with bill of materials" loading="lazy"></a><figcaption>Assembly drawing with bill of materials</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="reflection">
+<div class="wrap">
+<p class="label">Reflection</p>
+<h2>What I learned and what I'd do differently</h2>
+<div class="split solo"><div class="text"><p>I learned that small mechanical details decide whether a design works. Gear spacing, how the axles are supported and how firmly the motor is held mattered more than the gear ratio we spent the most time choosing.</p><p>If I did this again, I would limit practice runs or use spare gears for testing so the final run used fresh parts, and I would design the custom motor mount from the start instead of trusting the kit mount.</p></div></div>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="wrap">
+<p class="label">Gallery</p>
+<h2>Data, sketches, models and images</h2>
+<div class="gallery"><figure><a href="images/ev_render.jpg" target="_blank" rel="noopener"><img src="images/ev_render.jpg" alt="Rendering" loading="lazy"></a><figcaption>Rendering</figcaption></figure><figure><a href="images/ev_gears.jpg" target="_blank" rel="noopener"><img src="images/ev_gears.jpg" alt="Gear train" loading="lazy"></a><figcaption>Gear train</figcaption></figure><figure><a href="images/ev_exploded.jpg" target="_blank" rel="noopener"><img src="images/ev_exploded.jpg" alt="Exploded drawing with BOM" loading="lazy"></a><figcaption>Exploded drawing with BOM</figcaption></figure><figure><a href="images/ev_sidewall.jpg" target="_blank" rel="noopener"><img src="images/ev_sidewall.jpg" alt="Side-wall drawing" loading="lazy"></a><figcaption>Side-wall drawing</figcaption></figure><figure><a href="images/ev_iter2_side.jpg" target="_blank" rel="noopener"><img src="images/ev_iter2_side.jpg" alt="Iteration 2" loading="lazy"></a><figcaption>Iteration 2</figcaption></figure><figure><a href="images/ev_iter3.jpg" target="_blank" rel="noopener"><img src="images/ev_iter3.jpg" alt="Final shell CAD" loading="lazy"></a><figcaption>Final shell CAD</figcaption></figure><figure><a href="images/ev_section.jpg" target="_blank" rel="noopener"><img src="images/ev_section.jpg" alt="Drivetrain and battery bay" loading="lazy"></a><figcaption>Drivetrain and battery bay</figcaption></figure><figure><a href="images/ev_photo.jpg" target="_blank" rel="noopener"><img src="images/ev_photo.jpg" alt="Final vehicle" loading="lazy"></a><figcaption>Final vehicle</figcaption></figure></div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap"><div class="pager"><a href="fea-study.html"><small>Previous project</small><strong>FEA Study</strong></a><a class="next" href="truss-bridge.html"><small>Next project</small><strong>Truss Bridge</strong></a></div></div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<span>Alejandra Larraga-Rodriguez · Mechanical Engineering, Vanderbilt University</span>
+<span><a href="mailto:alejandralarraga216@gmail.com">alejandralarraga216@gmail.com</a> · <a href="https://www.linkedin.com/in/alejandra-larraga-8b306b302">LinkedIn</a> · <a href="Alejandra_Larraga-Rodriguez_Resume.pdf">Resume (PDF)</a></span>
+</div>
+</footer>
+</body>
+</html>

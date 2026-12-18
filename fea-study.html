@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress Concentration FEA Study | Alejandra Larraga-Rodriguez</title>
+<meta name="description" content="Using SolidWorks Simulation to reproduce published stress concentration charts for a shoulder fillet and double notches, and judging how far the results can be trusted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+<div class="wrap">
+<a class="brand" href="index.html">Alejandra Larraga-Rodriguez <span>· Mechanical Engineer</span></a>
+<ul>
+<li><a class="link" href="index.html">About</a></li>
+<li><a class="link" href="heel-tester.html">Heel Tester</a></li>
+<li><a class="link" href="fea-study.html" aria-current="page">FEA Study</a></li>
+<li><a class="link" href="electric-vehicle.html">Electric Vehicle</a></li>
+<li><a class="link" href="truss-bridge.html">Truss Bridge</a></li>
+<li><a class="link" href="spiral-separator.html">Spiral Separator</a></li>
+</ul>
+</div>
+</nav>
+<header class="phead">
+<div class="wrap">
+<p class="eyebrow">CE 2205 · Fall 2026</p>
+<h1>Stress Concentration FEA Study</h1>
+<p class="lede">Using SolidWorks Simulation to reproduce published stress concentration charts for a shoulder fillet and double notches, and judging how far the results can be trusted.</p>
+<dl class="glance"><div><dt>Role</dt><dd>Sole author</dd></div><div><dt>Team</dt><dd>Individual</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div><div><dt>Tools</dt><dd>SolidWorks Simulation</dd></div></dl>
+<ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#role">My role</a></li><li><a href="#concepts">Approach</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#testing">Validation</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li></ul>
+</div>
+</header>
+<main>
+<div class="wrap"><div class="stats"><div class="stat"><div class="num">15</div><div class="cap">static studies across 3 geometries</div></div><div class="stat"><div class="num">1.7%</div><div class="cap">mean error vs. reference on the validation case</div></div><div class="stat"><div class="num">< 5%</div><div class="cap">mesh convergence, up to 83,000 elements</div></div><div class="stat"><div class="num">−40%</div><div class="cap">drop in K from a larger notch radius</div></div></div></div>
+<section class="block" id="problem">
+<div class="wrap">
+<p class="label">Problem</p>
+<h2>Problem statement and why it matters</h2>
+<div class="split"><div class="text"><p>Holes, fillets and notches raise the local stress in a part well above the nominal value, and that peak is where fatigue cracks start. Designers usually look up a stress concentration factor, K, from published charts.</p><p>The goal of this study was to reproduce two of those charts with finite element analysis (a shoulder fillet under axial load and double notches under bending) and to decide how much the simulation could be trusted.</p></div><div class="media"><figure><a href="images/fea_hole.jpg" target="_blank" rel="noopener"><img src="images/fea_hole.jpg" alt="Plate with a hole, the validation case: peak stress at the top and bottom of the hole" loading="lazy"></a><figcaption>Plate with a hole, the validation case: peak stress at the top and bottom of the hole</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="requirements">
+<div class="wrap">
+<p class="label">Requirements</p>
+<h2>Requirements and constraints</h2>
+<div class="split flip"><div class="text"><p>Each configuration was a 5 mm thick cast alloy steel bar, fixed on its left face and loaded on its right. Five radius ratios had to be run for each assigned curve, and a result only counted once the mesh had converged to within 5%.</p><div class="table-wrap"><table><thead><tr><th>Case</th><th>Geometry</th><th>Load</th><th>Held constant</th></tr></thead><tbody><tr><td>Validation: plate with hole</td><td>200 × 50 mm, hole d = 5–25 mm</td><td>10 kN axial</td><td>b = 50 mm</td></tr><tr><td>A: shoulder fillet</td><td>h = 50 mm, r = 5–25 mm</td><td>10 kN axial</td><td>w/h = 1.2</td></tr><tr><td>B: double notches</td><td>h = 50 mm, b = 2r</td><td>0.1 N·m bending</td><td>b/r = 2.0</td></tr></tbody></table></div><p>Bar length was set to at least four widths so end effects would not reach the feature.</p></div><div class="media"><figure><a href="images/fea_geom_fillet.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_fillet.jpg" alt="Shoulder fillet model geometry (mm)" class="contain" loading="lazy"></a><figcaption>Shoulder fillet model geometry (mm)</figcaption></figure><figure><a href="images/fea_geom_notch.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_notch.jpg" alt="Double-notch model geometry (mm)" class="contain" loading="lazy"></a><figcaption>Double-notch model geometry (mm)</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="role">
+<div class="wrap">
+<p class="label">My role</p>
+<h2>Individual vs. team contributions</h2>
+<div class="split"><div class="text"><p>This was an individual project. I built every model, chose the mesh settings, ran all of the studies, processed the results and wrote the interpretation.</p></div><div class="media"><figure><a href="images/fea_fillet.jpg" target="_blank" rel="noopener"><img src="images/fea_fillet.jpg" alt="Shoulder fillet stress plot: peak at the fillet root on the narrow side" loading="lazy"></a><figcaption>Shoulder fillet stress plot: peak at the fillet root on the narrow side</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="concepts">
+<div class="wrap">
+<p class="label">Approach</p>
+<h2>Concepts, calculations, tools and alternatives</h2>
+<div class="split flip"><div class="text"><p>K is the ratio of the peak stress at the feature to the nominal stress in the smallest section:</p><div class="formula">K = σ<sub>max</sub> / σ<sub>nom</sub> &nbsp;·&nbsp; axial: σ<sub>nom</sub> = N / (h t) &nbsp;·&nbsp; bending: σ<sub>nom</sub> = 6M / (t h²)</div><p>I probed σ<sub>max</sub> as the axial normal stress (SX) at the feature edge, and confirmed it against the first principal stress, which agreed within 1.5%. The analysis assumed linear elastic, isotropic, small-displacement static behavior, so K does not depend on load size.</p><p>The main choice I had to evaluate was mesh density. The coarse mesh passed the convergence test for case B, but I used the medium mesh because coarse elements (6–13 mm) were larger than the 5 mm notch radius in the smallest case. For the 5 mm features I added a 1 mm local mesh control.</p></div><div class="media"><figure><a href="images/fea_notch.jpg" target="_blank" rel="noopener"><img src="images/fea_notch.jpg" alt="Double notches in bending: peak tension at the bottom notch root" loading="lazy"></a><figcaption>Double notches in bending: peak tension at the bottom notch root</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="iterations">
+<div class="wrap">
+<p class="label">Iterations</p>
+<h2>Iterations and challenges</h2>
+<div class="split"><div class="text"><p>Small radii were the hardest cases. At d = 5 mm the global mesh drew the hole with a few straight edges, and their corners overshot the peak (K = 2.85). A 1 mm mesh control on the hole face brought it to 2.74, in line with the chart.</p><p>The notch case at r/h = 0.1 carried an unexpected 0.18 N transverse reaction, which changed the moment at the notch. I recalculated σ<sub>nom</sub> from the actual 0.125 N·m moment and confirmed it with a wide-section stress check.</p><div class="table-wrap"><table><thead><tr><th>Case (r/h = 0.3)</th><th>Mesh</th><th>Elements</th><th>K</th><th>Change</th></tr></thead><tbody><tr><td>Shoulder fillet</td><td>Coarse</td><td>1,648</td><td>1.41</td><td class="hl">–</td></tr><tr><td></td><td>Medium</td><td>12,563</td><td>1.49</td><td class="hl">5.4%</td></tr><tr><td></td><td>Fine</td><td>82,388</td><td>1.52</td><td class="hl">2.0%</td></tr><tr><td>Double notches</td><td>Coarse</td><td>1,804</td><td>1.46</td><td class="hl">–</td></tr><tr><td></td><td>Medium</td><td>7,187</td><td>1.50</td><td class="hl">2.6%</td></tr><tr><td></td><td>Fine</td><td>56,301</td><td>1.52</td><td class="hl">1.7%</td></tr></tbody></table></div></div><div class="media"><figure><a href="images/fea_geom_hole.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_hole.jpg" alt="Plate-with-hole validation model (mm)" class="contain" loading="lazy"></a><figcaption>Plate-with-hole validation model (mm)</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="testing">
+<div class="wrap">
+<p class="label">Validation</p>
+<h2>Prototyping, testing and validation</h2>
+<div class="split flip"><div class="text"><p>Before trusting any new curve, I validated the whole workflow on the plate-with-hole tutorial, where the answer is well known. Across five hole sizes my K values were within 1.7% of the reference chart on average.</p><p>I also checked that the model behaved physically. Converged peaks leveled off instead of growing with every refinement, which rules out a numerical singularity. Raising the bending moment by about 800 times gave the same K, which confirms linearity, and moving the shoulder from 120 to 200 mm changed σ<sub>max</sub> by 0%, which rules out end effects.</p></div><div class="media"><figure><a href="images/fea_chartA.jpg" target="_blank" rel="noopener"><img src="images/fea_chartA.jpg" alt="Shoulder fillet: FEA K (points) vs. the reference curve" class="contain" loading="lazy"></a><figcaption>Shoulder fillet: FEA K (points) vs. the reference curve</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="results">
+<div class="wrap">
+<p class="label">Results</p>
+<h2>Results and impact</h2>
+<div class="split"><div class="text"><p>A larger radius was the most effective change: going from r/h = 0.1 to 0.5 cut K by 24% for the fillet (1.81 → 1.37) and by 40% for the notches (2.25 → 1.35). At the same 0.3 ratio, the hole was the worst feature (K = 2.31), while the fillet and notches were about 36% milder.</p><p>My results ran 5–16% above the reference charts. Because finer meshes and a longer bar did not close that gap, I concluded it comes from the 3D model or the chart rather than from mesh error, and proposed a 2D plane-stress rerun as the next check.</p></div><div class="media"><figure><a href="images/fea_chartB.jpg" target="_blank" rel="noopener"><img src="images/fea_chartB.jpg" alt="Double notches: FEA K (points) vs. the reference curve" class="contain" loading="lazy"></a><figcaption>Double notches: FEA K (points) vs. the reference curve</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="reflection">
+<div class="wrap">
+<p class="label">Reflection</p>
+<h2>What I learned and what I'd do differently</h2>
+<div class="split solo"><div class="text"><p>The biggest lesson was that a colorful stress plot is not an answer until it has been checked. Validating on a known case, running convergence studies and testing for end effects took more time than the runs themselves, but they are what made the results defensible.</p><p>Next time I would run the 2D plane-stress comparison from the start, and digitize the reference charts before modeling so I could compare as I went instead of at the end.</p></div></div>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="wrap">
+<p class="label">Gallery</p>
+<h2>Data, sketches, models and images</h2>
+<div class="gallery"><figure><a href="images/fea_hole.jpg" target="_blank" rel="noopener"><img src="images/fea_hole.jpg" alt="Plate with a hole" loading="lazy"></a><figcaption>Plate with a hole</figcaption></figure><figure><a href="images/fea_fillet.jpg" target="_blank" rel="noopener"><img src="images/fea_fillet.jpg" alt="Shoulder fillet" loading="lazy"></a><figcaption>Shoulder fillet</figcaption></figure><figure><a href="images/fea_notch.jpg" target="_blank" rel="noopener"><img src="images/fea_notch.jpg" alt="Double notches" loading="lazy"></a><figcaption>Double notches</figcaption></figure><figure><a href="images/fea_chartA.jpg" target="_blank" rel="noopener"><img src="images/fea_chartA.jpg" alt="Fillet K vs. r/h" loading="lazy"></a><figcaption>Fillet K vs. r/h</figcaption></figure><figure><a href="images/fea_chartB.jpg" target="_blank" rel="noopener"><img src="images/fea_chartB.jpg" alt="Notch K vs. r/h" loading="lazy"></a><figcaption>Notch K vs. r/h</figcaption></figure><figure><a href="images/fea_geom_fillet.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_fillet.jpg" alt="Fillet geometry" loading="lazy"></a><figcaption>Fillet geometry</figcaption></figure><figure><a href="images/fea_geom_notch.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_notch.jpg" alt="Notch geometry" loading="lazy"></a><figcaption>Notch geometry</figcaption></figure><figure><a href="images/fea_geom_hole.jpg" target="_blank" rel="noopener"><img src="images/fea_geom_hole.jpg" alt="Hole geometry" loading="lazy"></a><figcaption>Hole geometry</figcaption></figure></div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap"><div class="pager"><a href="heel-tester.html"><small>Previous project</small><strong>Heel Tester</strong></a><a class="next" href="electric-vehicle.html"><small>Next project</small><strong>Electric Vehicle</strong></a></div></div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<span>Alejandra Larraga-Rodriguez · Mechanical Engineering, Vanderbilt University</span>
+<span><a href="mailto:alejandralarraga216@gmail.com">alejandralarraga216@gmail.com</a> · <a href="https://www.linkedin.com/in/alejandra-larraga-8b306b302">LinkedIn</a> · <a href="Alejandra_Larraga-Rodriguez_Resume.pdf">Resume (PDF)</a></span>
+</div>
+</footer>
+</body>
+</html>

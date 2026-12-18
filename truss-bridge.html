@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Truss Bridge: Capping the Interstate | Alejandra Larraga-Rodriguez</title>
+<meta name="description" content="Designing, welding and load-testing a scaled A36 steel truss for a cap over the interstate that divided Nashville's Jefferson Street.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+<div class="wrap">
+<a class="brand" href="index.html">Alejandra Larraga-Rodriguez <span>· Mechanical Engineer</span></a>
+<ul>
+<li><a class="link" href="index.html">About</a></li>
+<li><a class="link" href="heel-tester.html">Heel Tester</a></li>
+<li><a class="link" href="fea-study.html">FEA Study</a></li>
+<li><a class="link" href="electric-vehicle.html">Electric Vehicle</a></li>
+<li><a class="link" href="truss-bridge.html" aria-current="page">Truss Bridge</a></li>
+<li><a class="link" href="spiral-separator.html">Spiral Separator</a></li>
+</ul>
+</div>
+</nav>
+<header class="phead">
+<div class="wrap">
+<p class="eyebrow">CE 2200 Statics · Fall 2025</p>
+<h1>Steel Truss Bridge: Capping the Interstate</h1>
+<p class="lede">Designing, welding and load-testing a scaled A36 steel truss for a cap over the interstate that divided Nashville's Jefferson Street.</p>
+<dl class="glance"><div><dt>Role</dt><dd>Co-designer</dd></div><div><dt>Team</dt><dd>2 students</dd></div><div><dt>Timeline</dt><dd>Fall 2025</dd></div><div><dt>Tools</dt><dd>Hand analysis, JHU truss simulator, welding</dd></div></dl>
+<ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#role">My role</a></li><li><a href="#concepts">Approach</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#testing">Validation</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li></ul>
+</div>
+</header>
+<main>
+<div class="wrap"><div class="stats"><div class="stat"><div class="num">523 lb</div><div class="cap">carried at major failure, 1.5× the design load</div></div><div class="stat"><div class="num">~10%</div><div class="cap">gap between predicted (354 lb) and first buckling (~320 lb)</div></div><div class="stat"><div class="num">8</div><div class="cap">community load cases analyzed</div></div><div class="stat"><div class="num">μ ≥ 0.71</div><div class="cap">support friction needed under 500 lb wind</div></div></div></div>
+<section class="block" id="problem">
+<div class="wrap">
+<p class="label">Problem</p>
+<h2>Problem statement and why it matters</h2>
+<div class="split"><div class="text"><p>When the interstate was built through Nashville, it split Jefferson Street, once a thriving hub for underrepresented communities, and the neighborhood declined. Today there is a push to cap the interstate and reconnect it, as cities like Dallas and Boston have done.</p><p>Our task was to design and build a scaled steel truss for such a cap, predict how it would fail, test it, and recommend how a playground, community building and landscaping could sit on it safely.</p></div><div class="media"><figure><a href="images/truss_built.jpg" target="_blank" rel="noopener"><img src="images/truss_built.jpg" alt="The fabricated truss with labeled joints" loading="lazy"></a><figcaption>The fabricated truss with labeled joints</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="requirements">
+<div class="wrap">
+<p class="label">Requirements</p>
+<h2>Requirements and constraints</h2>
+<div class="split flip"><div class="text"><p>The truss geometry was given, with a pin support at A and a roller at E. Everything else came from the loads it had to carry and the material.</p><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Value</th></tr></thead><tbody><tr><td>Design load</td><td>350 lb at the top center joint</td></tr><tr><td>Material</td><td>A36 steel members, welded and bolted joints</td></tr><tr><td>Community loads</td><td>landscaping 250 lb, building 150 lb, playground 300 lb (scaled)</td></tr><tr><td>Wind load</td><td>500 lb horizontal, resisted by friction at the supports</td></tr><tr><td>Support friction</td><td>μ = 0.5 at A and 0.35 at E</td></tr></tbody></table></div></div><div class="media"><figure><a href="images/truss_geom.jpg" target="_blank" rel="noopener"><img src="images/truss_geom.jpg" alt="Assigned truss layout with the 350 lb load" class="contain" loading="lazy"></a><figcaption>Assigned truss layout with the 350 lb load</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="role">
+<div class="wrap">
+<p class="label">My role</p>
+<h2>Individual vs. team contributions</h2>
+<div class="split"><div class="text"><p>I worked with one teammate. I did the hand calculations for internal forces (method of joints, checked with the method of sections), ran the truss-simulator analysis, and helped with the buckling and yield checks.</p><p>We fabricated and tested the truss together. <span class="todo">Add anything else you personally owned, such as the load-combination study or welding.</span></p></div><div class="media"><figure><a href="images/truss_calc_buckling.jpg" target="_blank" rel="noopener"><img src="images/truss_calc_buckling.jpg" alt="Hand calculation of a member's buckling capacity" loading="lazy"></a><figcaption>Hand calculation of a member's buckling capacity</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="concepts">
+<div class="wrap">
+<p class="label">Approach</p>
+<h2>Concepts, calculations, tools and alternatives</h2>
+<div class="split flip"><div class="text"><p>We solved all 13 member forces by the method of joints and verified them with two method-of-sections cuts and the Johns Hopkins truss simulator. From the measured member lengths we computed cross-section properties, then used Euler's formula for compression members and yield stress for tension members.</p><div class="formula">P<sub>cr</sub> = π² E I / L² &nbsp;·&nbsp; T<sub>max</sub> = σ<sub>y</sub> A</div><p>Scaling each member's capacity back to the external load predicted that member CF would buckle first, at about 354 lb. For the community bridge we compared eight load placements, using symmetry to cut the possible arrangements down, and checked each member for buckling and yielding.</p></div><div class="media"><figure><a href="images/truss_sim.jpg" target="_blank" rel="noopener"><img src="images/truss_sim.jpg" alt="Internal member forces at P = 350 lb from the truss simulator" loading="lazy"></a><figcaption>Internal member forces at P = 350 lb from the truss simulator</figcaption></figure><figure><a href="images/truss_calc_table.jpg" target="_blank" rel="noopener"><img src="images/truss_calc_table.jpg" alt="Hand calculations of section properties for each member" class="contain" loading="lazy"></a><figcaption>Hand calculations of section properties for each member</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="iterations">
+<div class="wrap">
+<p class="label">Iterations</p>
+<h2>Iterations and challenges</h2>
+<div class="split"><div class="text"><p>The challenge in this project came from fabrication. We built the truss in two symmetrical halves, tack-welded each member, confirmed alignment, then added continuous fillet welds and bolted the connection plates.</p><p>Despite clamps and fixtures, one vertical member ended up slightly inclined and several weld beads sat off-center in their joints. These small errors made the truss slightly asymmetric, so it leaned to one side under load and pushed extra compression into the left members.</p><p>That is why the real truss did not fail where we predicted. Our calculations pointed to CF, but the bottom members HG and GF buckled first, and the load then shifted into BC, CD and CF.</p></div><div class="media"><figure><a href="images/truss_labeled.jpg" target="_blank" rel="noopener"><img src="images/truss_labeled.jpg" alt="Truss in the test rig, showing the joint labels used in the analysis" loading="lazy"></a><figcaption>Truss in the test rig, showing the joint labels used in the analysis</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="testing">
+<div class="wrap">
+<p class="label">Validation</p>
+<h2>Prototyping, testing and validation</h2>
+<div class="split flip"><div class="text"><p>The truss was mounted in a wooden test rig that simulated pin and roller supports. A strap at the top center joint connected to a digital scale and a weight bucket, and load was added slowly with a wheel-and-cable system.</p><p>We measured every member bolt-to-bolt before and after the test. HG and GF shortened by up to 0.24 in from buckling, and two tension members stretched slightly, showing minor yielding from the redistributed forces.</p></div><div class="media"><figure><a href="images/truss_test.jpg" target="_blank" rel="noopener"><img src="images/truss_test.jpg" alt="Load test with a digital scale at the center joint" class="contain" loading="lazy"></a><figcaption>Load test with a digital scale at the center joint</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="results">
+<div class="wrap">
+<p class="label">Results</p>
+<h2>Results and impact</h2>
+<div class="split"><div class="text"><p>The truss showed its first visible buckling near 320 lb, within about 10% of our 354 lb prediction, and carried 523 lb at major failure, about 1.5 times the design load.</p><p>For the community, we recommended the load arrangement that kept every member within its limit, with CF at only 49% of capacity, and flagged one arrangement that overloaded CF by 13% (283 lb vs. a 250 lb limit) as unsafe. The support check showed the bridge would slip under a 500 lb wind load, so we specified a friction coefficient of at least 0.71, which steel-on-steel contact provides.</p></div><div class="media"><figure><a href="images/truss_combo.jpg" target="_blank" rel="noopener"><img src="images/truss_combo.jpg" alt="One of the eight community load cases analyzed" loading="lazy"></a><figcaption>One of the eight community load cases analyzed</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="reflection">
+<div class="wrap">
+<p class="label">Reflection</p>
+<h2>What I learned and what I'd do differently</h2>
+<div class="split solo"><div class="text"><p>I learned how sensitive compression members are to small imperfections. A slightly tilted member and a few off-center welds were enough to change which member failed first, which is exactly why real designs use safety factors and fabrication tolerances.</p><p>I also learned that engineering is tied to the people it serves. Studying the history of Jefferson Street made the load cases feel real: they were a playground and a community building, not just numbers.</p><p>Next time I would build an alignment jig before welding, check member angles before the final welds, and include fabrication tolerances in the analysis so the prediction accounts for them.</p></div></div>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="wrap">
+<p class="label">Gallery</p>
+<h2>Data, sketches, models and images</h2>
+<div class="gallery"><figure><a href="images/truss_built.jpg" target="_blank" rel="noopener"><img src="images/truss_built.jpg" alt="Finished truss" loading="lazy"></a><figcaption>Finished truss</figcaption></figure><figure><a href="images/truss_test.jpg" target="_blank" rel="noopener"><img src="images/truss_test.jpg" alt="Load test" loading="lazy"></a><figcaption>Load test</figcaption></figure><figure><a href="images/truss_sim.jpg" target="_blank" rel="noopener"><img src="images/truss_sim.jpg" alt="Simulator forces" loading="lazy"></a><figcaption>Simulator forces</figcaption></figure><figure><a href="images/truss_maxload.jpg" target="_blank" rel="noopener"><img src="images/truss_maxload.jpg" alt="Max load before buckling" loading="lazy"></a><figcaption>Max load before buckling</figcaption></figure><figure><a href="images/truss_combo.jpg" target="_blank" rel="noopener"><img src="images/truss_combo.jpg" alt="Community load case" loading="lazy"></a><figcaption>Community load case</figcaption></figure><figure><a href="images/truss_calc_buckling.jpg" target="_blank" rel="noopener"><img src="images/truss_calc_buckling.jpg" alt="Buckling hand calc" loading="lazy"></a><figcaption>Buckling hand calc</figcaption></figure><figure><a href="images/truss_calc_table.jpg" target="_blank" rel="noopener"><img src="images/truss_calc_table.jpg" alt="Section properties" loading="lazy"></a><figcaption>Section properties</figcaption></figure><figure><a href="images/truss_labeled.jpg" target="_blank" rel="noopener"><img src="images/truss_labeled.jpg" alt="Joint labels" loading="lazy"></a><figcaption>Joint labels</figcaption></figure></div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap"><div class="pager"><a href="electric-vehicle.html"><small>Previous project</small><strong>Electric Vehicle</strong></a><a class="next" href="spiral-separator.html"><small>Next project</small><strong>Spiral Separator</strong></a></div></div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<span>Alejandra Larraga-Rodriguez · Mechanical Engineering, Vanderbilt University</span>
+<span><a href="mailto:alejandralarraga216@gmail.com">alejandralarraga216@gmail.com</a> · <a href="https://www.linkedin.com/in/alejandra-larraga-8b306b302">LinkedIn</a> · <a href="Alejandra_Larraga-Rodriguez_Resume.pdf">Resume (PDF)</a></span>
+</div>
+</footer>
+</body>
+</html>

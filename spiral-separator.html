@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microfluidic Spiral Separator | Alejandra Larraga-Rodriguez</title>
+<meta name="description" content="A passive microfluidic channel that uses the flow's own curvature to split a bead-water mixture, modeling blood cells and plasma, into concentrated and diluted streams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+<div class="wrap">
+<a class="brand" href="index.html">Alejandra Larraga-Rodriguez <span>· Mechanical Engineer</span></a>
+<ul>
+<li><a class="link" href="index.html">About</a></li>
+<li><a class="link" href="heel-tester.html">Heel Tester</a></li>
+<li><a class="link" href="fea-study.html">FEA Study</a></li>
+<li><a class="link" href="electric-vehicle.html">Electric Vehicle</a></li>
+<li><a class="link" href="truss-bridge.html">Truss Bridge</a></li>
+<li><a class="link" href="spiral-separator.html" aria-current="page">Spiral Separator</a></li>
+</ul>
+</div>
+</nav>
+<header class="phead">
+<div class="wrap">
+<p class="eyebrow">Microfluidics · Fall 2024</p>
+<h1>Microfluidic Spiral Separator</h1>
+<p class="lede">A passive microfluidic channel that uses the flow's own curvature to split a bead-water mixture, modeling blood cells and plasma, into concentrated and diluted streams.</p>
+<dl class="glance"><div><dt>Role</dt><dd>Team manager</dd></div><div><dt>Team</dt><dd>4 students</dd></div><div><dt>Timeline</dt><dd>Fall 2024</dd></div><div><dt>Tools</dt><dd>Syringe pump, spectrophotometer</dd></div></dl>
+<ul class="toc"><li><a href="#problem">Problem</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#role">My role</a></li><li><a href="#concepts">Approach</a></li><li><a href="#iterations">Iterations</a></li><li><a href="#testing">Validation</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li></ul>
+</div>
+</header>
+<main>
+<div class="wrap"><div class="stats"><div class="stat"><div class="num">0.13 / 0.07 Au</div><div class="cap">concentrated vs. diluted output from a 0.11 Au feed</div></div><div class="stat"><div class="num">1.9×</div><div class="cap">absorbance of concentrated vs. diluted output</div></div><div class="stat"><div class="num">200 µL/min</div><div class="cap">flow rate of the successful trial</div></div><div class="stat"><div class="num">4</div><div class="cap">team members I coordinated</div></div></div></div>
+<section class="block" id="problem">
+<div class="wrap">
+<p class="label">Problem</p>
+<h2>Problem statement and why it matters</h2>
+<div class="split"><div class="text"><p>Plasma makes it harder to spot diseased or cancerous cells in a whole blood sample. Transfusions also deliver every blood component even when a patient needs only one.</p><p>A device that separates cells from plasma could help with both. A microfluidic spiral does this passively, with no moving parts, which makes it small and cheap.</p></div><div class="media"><figure><a href="images/spiral_device.jpg" target="_blank" rel="noopener"><img src="images/spiral_device.jpg" alt="Spiral separator chip connected to inlet and outlet tubing" class="contain" loading="lazy"></a><figcaption>Spiral separator chip connected to inlet and outlet tubing</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="requirements">
+<div class="wrap">
+<p class="label">Requirements</p>
+<h2>Requirements and constraints</h2>
+<div class="split flip"><div class="text"><p>Because we could not use real blood, the device had to work with a model fluid: a bead-water mixture where the beads stand in for cells and the water for plasma.</p><p>We measured separation with a spectrophotometer, comparing the absorbance of each outlet to the feed. <span class="todo">Add any size, material, fabrication or time limits your class set.</span></p></div><div class="media"><figure><a href="images/spiral_chip.jpg" target="_blank" rel="noopener"><img src="images/spiral_chip.jpg" alt="The spiral microfluidic chip" class="contain" loading="lazy"></a><figcaption>The spiral microfluidic chip</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="role">
+<div class="wrap">
+<p class="label">My role</p>
+<h2>Individual vs. team contributions</h2>
+<div class="split"><div class="text"><p>As team manager for a team of four, I coordinated the project plan and testing schedule and kept the team on track through design and experiments.</p><p>I also researched the fluid mechanics behind spiral separation and how it applied to our design, and I was part of identifying and fixing the bead-settling problem during testing.</p></div><div class="media"><figure><a href="images/spiral_setup.jpg" target="_blank" rel="noopener"><img src="images/spiral_setup.jpg" alt="Syringe pump test setup" loading="lazy"></a><figcaption>Syringe pump test setup</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="concepts">
+<div class="wrap">
+<p class="label">Approach</p>
+<h2>Concepts, calculations, tools and alternatives</h2>
+<div class="split solo"><div class="text"><p>As fluid flows around a curve, secondary flows and inertial forces push particles of different sizes to different positions across the channel. In a spiral, the cells collect near one wall and the plasma near the other, so splitting the outlet gives one concentrated and one diluted stream.</p><p>Our research covered published spiral microdevices for plasma separation and magnet-based separation methods. Unlike magnet-based methods, a spiral separates passively, using only the channel geometry.</p></div></div>
+</div>
+</section>
+<section class="block" id="iterations">
+<div class="wrap">
+<p class="label">Iterations</p>
+<h2>Iterations and challenges</h2>
+<div class="split"><div class="text"><p>Our first trial at 120 µL/min gave absorbance readings far lower than expected at both outlets. Looking back at the procedure, we realized the beads had settled to the bottom of the syringe while it sat, so mostly water was pushed through the chip.</p><p>We fixed it by shaking the syringe thoroughly right before each run to keep the beads suspended, and reran the test at 200 µL/min.</p></div><div class="media"><figure><a href="images/spiral_setup2.jpg" target="_blank" rel="noopener"><img src="images/spiral_setup2.jpg" alt="Running a trial on the syringe pump" class="contain" loading="lazy"></a><figcaption>Running a trial on the syringe pump</figcaption></figure></div></div>
+</div>
+</section>
+<section class="block" id="testing">
+<div class="wrap">
+<p class="label">Validation</p>
+<h2>Prototyping, testing and validation</h2>
+<div class="split solo"><div class="text"><p>We measured the feed mixture at 0.11 Au, then collected both outlets and measured each on the spectrophotometer. A higher absorbance means more beads, so a successful separation shows one outlet above the feed and one below it.</p><div class="table-wrap"><table><thead><tr><th>Sample</th><th>Flow rate</th><th>Absorbance</th><th>vs. feed</th></tr></thead><tbody><tr><td>Feed mixture</td><td>–</td><td>0.11 Au</td><td class="hl">–</td></tr><tr><td>Concentrated output</td><td>200 µL/min</td><td>0.13 Au</td><td class="hl">+18%</td></tr><tr><td>Diluted output</td><td>200 µL/min</td><td>0.07 Au</td><td class="hl">−36%</td></tr></tbody></table></div></div></div>
+</div>
+</section>
+<section class="block" id="results">
+<div class="wrap">
+<p class="label">Results</p>
+<h2>Results and impact</h2>
+<div class="split solo"><div class="text"><p>The separator split the mixture into two streams of clearly different concentration: the concentrated output read 1.9 times the absorbance of the diluted one.</p><p>That suggests the design could be used to concentrate or dilute a blood sample, with applications in identifying diseased cells and in targeted transfusions.</p></div></div>
+</div>
+</section>
+<section class="block" id="reflection">
+<div class="wrap">
+<p class="label">Reflection</p>
+<h2>What I learned and what I'd do differently</h2>
+<div class="split solo"><div class="text"><p>The settling problem taught me that a procedure is part of the design. The device was fine; how we loaded it nearly ruined the result, and checking the raw readings is what caught it.</p><p>With more time, I would run several trials at each flow rate to show the result is repeatable, sweep the flow rate to find where separation works best, and design a chip with multiple spirals in parallel to process more fluid faster.</p></div></div>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="wrap">
+<p class="label">Gallery</p>
+<h2>Data, sketches, models and images</h2>
+<div class="gallery"><figure><a href="images/spiral_device.jpg" target="_blank" rel="noopener"><img src="images/spiral_device.jpg" alt="Chip with tubing" loading="lazy"></a><figcaption>Chip with tubing</figcaption></figure><figure><a href="images/spiral_chip.jpg" target="_blank" rel="noopener"><img src="images/spiral_chip.jpg" alt="Spiral chip" loading="lazy"></a><figcaption>Spiral chip</figcaption></figure><figure><a href="images/spiral_setup.jpg" target="_blank" rel="noopener"><img src="images/spiral_setup.jpg" alt="Test setup" loading="lazy"></a><figcaption>Test setup</figcaption></figure><figure><a href="images/spiral_setup2.jpg" target="_blank" rel="noopener"><img src="images/spiral_setup2.jpg" alt="Running a trial" loading="lazy"></a><figcaption>Running a trial</figcaption></figure></div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap"><div class="pager"><a href="truss-bridge.html"><small>Previous project</small><strong>Truss Bridge</strong></a><a class="next" href="index.html#projects"><small>Back to</small><strong>All projects</strong></a></div></div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<span>Alejandra Larraga-Rodriguez · Mechanical Engineering, Vanderbilt University</span>
+<span><a href="mailto:alejandralarraga216@gmail.com">alejandralarraga216@gmail.com</a> · <a href="https://www.linkedin.com/in/alejandra-larraga-8b306b302">LinkedIn</a> · <a href="Alejandra_Larraga-Rodriguez_Resume.pdf">Resume (PDF)</a></span>
+</div>
+</footer>
+</body>
+</html>
